@@ -5,6 +5,7 @@
 #include <QDateTime>
 #include <QFormLayout>
 #include <QFrame>
+#include <QDesktopServices>
 #include <QGridLayout>
 #include <QGroupBox>
 #include <QHostAddress>
@@ -17,6 +18,7 @@
 #include <QSpinBox>
 #include <QSplitter>
 #include <QSysInfo>
+#include <QUrl>
 #include <QTextEdit>
 #include <QTextCursor>
 #include <QVBoxLayout>
@@ -39,6 +41,7 @@ Widget::Widget(QWidget *parent)
     networkThread.start();
 
     connect(getButton, &QPushButton::clicked, this, &Widget::requestWebData);
+    connect(openWebsiteButton, &QPushButton::clicked, this, &Widget::openWebsite);
     connect(postButton, &QPushButton::clicked, this, &Widget::postJsonData);
     connect(pingButton, &QPushButton::clicked, this, &Widget::runPingProcess);
     connect(startServerButton, &QPushButton::clicked, this, &Widget::startTcpServer);
@@ -100,6 +103,15 @@ void Widget::buildUi()
 
     auto *networkGroup = new QGroupBox(QStringLiteral("网页数据交互（多线程 + HTTP）"), leftPane);
     auto *networkLayout = new QVBoxLayout(networkGroup);
+    auto *browserLayout = new QGridLayout;
+    websiteEdit = new QLineEdit(QStringLiteral("https://www.qt.io"), networkGroup);
+    openWebsiteButton = new QPushButton(QStringLiteral("打开网站"), networkGroup);
+    browserLayout->addWidget(new QLabel(QStringLiteral("浏览器网址"), networkGroup), 0, 0);
+    browserLayout->addWidget(websiteEdit, 0, 1);
+    browserLayout->addWidget(openWebsiteButton, 0, 2);
+    browserLayout->setColumnStretch(1, 1);
+    networkLayout->addLayout(browserLayout);
+
     auto *getLayout = new QGridLayout;
     urlEdit = new QLineEdit(QStringLiteral("https://api.github.com/zen"), networkGroup);
     getButton = new QPushButton(QStringLiteral("GET 获取"), networkGroup);
@@ -259,6 +271,24 @@ void Widget::applyStyle()
             width: 2px;
         }
     )"));
+}
+
+void Widget::openWebsite()
+{
+    QUrl url = QUrl::fromUserInput(websiteEdit->text().trimmed());
+    if (!url.isValid() || url.isEmpty())
+    {
+        QMessageBox::warning(this, QStringLiteral("网址错误"), QStringLiteral("请输入一个有效网址，例如 https://www.qt.io"));
+        return;
+    }
+
+    if (!QDesktopServices::openUrl(url))
+    {
+        QMessageBox::critical(this, QStringLiteral("打开失败"), QStringLiteral("系统未能打开该网址。"));
+        return;
+    }
+
+    appendLog(QStringLiteral("已打开网站：%1").arg(url.toString()));
 }
 
 void Widget::requestWebData()

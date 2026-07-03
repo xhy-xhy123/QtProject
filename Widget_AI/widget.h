@@ -30,6 +30,7 @@ public:
     ~Widget() override;
 
 private slots:
+    void openWebsite();
     void requestWebData();
     void postJsonData();
     void runPingProcess();
@@ -59,6 +60,7 @@ private:
 
     QLabel *statusLabel;
     QLineEdit *urlEdit;
+    QLineEdit *websiteEdit;
     QLineEdit *postUrlEdit;
     QTextEdit *jsonEdit;
     QTextEdit *webResultEdit;
@@ -69,6 +71,7 @@ private:
     QTextEdit *tcpLogEdit;
     QTextEdit *eventLogEdit;
     QPushButton *getButton;
+    QPushButton *openWebsiteButton;
     QPushButton *postButton;
     QPushButton *pingButton;
     QPushButton *startServerButton;
