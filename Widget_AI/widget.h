@@ -3,6 +3,7 @@
 
 #include <QWidget>
 #include <QProcess>
+#include <QNetworkAccessManager>
 #include <QThread>
 #include <QTcpServer>
 #include <QTcpSocket>
@@ -10,6 +11,7 @@
 class QLabel;
 class QLineEdit;
 class QPushButton;
+class QTextBrowser;
 class QTextEdit;
 class QSpinBox;
 class NetworkWorker;
@@ -39,6 +41,7 @@ private slots:
     void sendTcpMessage();
     void handleNewConnection();
     void appendClientData();
+    void previewWebsiteReply(QNetworkReply *reply);
     void appendProcessOutput();
     void handleProcessFinished(int exitCode, QProcess::ExitStatus exitStatus);
     void showNetworkResult(const QString &title, const QString &body, bool ok);
@@ -53,6 +56,7 @@ private:
 
     Ui::Widget *ui;
     NetworkWorker *networkWorker;
+    QNetworkAccessManager previewManager;
     QThread networkThread;
     QProcess process;
     QTcpServer tcpServer;
@@ -64,6 +68,7 @@ private:
     QLineEdit *postUrlEdit;
     QTextEdit *jsonEdit;
     QTextEdit *webResultEdit;
+    QTextBrowser *webPreviewView;
     QLineEdit *hostEdit;
     QTextEdit *processOutputEdit;
     QSpinBox *portSpin;

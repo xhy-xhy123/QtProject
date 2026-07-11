@@ -6,12 +6,12 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1120</width>
-    <height>720</height>
+    <width>1180</width>
+    <height>760</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Qt 网络通信练习平台</string>
+   <string>Qt 网络通信实验室</string>
   </property>
  </widget>
  <resources/>
